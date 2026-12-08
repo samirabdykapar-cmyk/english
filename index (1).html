@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Space English — курсы английского в Караколе</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Unbounded:wght@500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--sf:#fff;--tx:#14213d;--mu:#5b6478;--ac:#ff5a36;--ac2:#2a6fff;--ac3:#19c3a0;--bd:#e4e0d6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1224;--sf:#161d36;--tx:#eef1fa;--mu:#9aa3bd;--bd:#262f50;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1224;--sf:#161d36;--tx:#eef1fa;--mu:#9aa3bd;--bd:#262f50;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.15;font-weight:700}
+h1{font-size:clamp(32px,6vw,64px)}h2{font-size:clamp(24px,4vw,40px);margin-bottom:12px}h3{font-size:18px;margin-bottom:6px}
+a{color:inherit}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font:700 18px Unbounded,sans-serif;text-decoration:none}.logo b{color:var(--ac)}
+nav{display:flex;gap:4px}nav a{padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mu);transition:.3s}
+nav a:hover,nav a.on{background:var(--sf);color:var(--tx);box-shadow:0 2px 10px #0001}
+.bg{display:none;background:none;border:0;font-size:26px;color:var(--tx);cursor:pointer}
+@media(max-width:760px){.bg{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);padding:12px 20px;border-bottom:1px solid var(--bd)}nav.open{display:flex}}
+.page{display:none;max-width:1100px;margin:auto;padding:48px 20px 90px}
+.page.active{display:block;animation:pg .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(24px)}}
+.page{position:relative;padding-bottom:50px}
+.gf{display:block;margin:56px 10px 0 auto;width:clamp(160px,26vw,290px);opacity:.42;transform:rotate(-6deg);pointer-events:none;user-select:none;overflow:visible;filter:drop-shadow(0 0 6px #39ff1455) drop-shadow(0 0 14px #a63bff66)}
+#p-about .gf,#p-teachers .gf{margin:56px auto 0 8px;transform:rotate(5deg)}
+#p-courses .gf{margin-right:30px}
+.rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:fl 12s ease-in-out infinite alternate;z-index:-1}
+@keyframes fl{to{transform:translate(40px,-50px) scale(1.2)}}
+.hero{position:relative;padding:40px 0 30px}
+.hero p{max-width:540px;color:var(--mu);margin:20px 0 28px;font-size:18px}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom}.w span{display:inline-block;transform:translateY(110%);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.09s)}
+@keyframes up{to{transform:none}}
+.hl{background:linear-gradient(90deg,var(--ac),var(--ac2),var(--ac3),var(--ac));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gr 6s linear infinite}
+@keyframes gr{to{background-position:300%}}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 16px Manrope,sans-serif;padding:14px 26px;border-radius:99px;background:var(--ac);color:#fff;text-decoration:none;transition:transform .3s,box-shadow .3s;box-shadow:0 8px 24px #ff5a3655}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px #ff5a3677}
+.btn.g{background:var(--sf);color:var(--tx);box-shadow:none;border:1px solid var(--bd);margin-left:8px}
+.btn.wa{background:#1fa855;box-shadow:0 8px 24px #1fa85555}.btn.wa:hover{box-shadow:0 14px 30px #1fa85577}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:22px;padding:26px;transition:transform .25s ease,box-shadow .3s;transform-style:preserve-3d}
+.card:hover{box-shadow:0 18px 40px #14213d22}
+.ic{font-size:34px;display:block;margin-bottom:10px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.card p,.mu{color:var(--mu)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac2) 15%,transparent);color:var(--ac2);margin-bottom:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin:50px 0;text-align:center}
+.stats b{display:block;font:700 clamp(32px,5vw,48px) Unbounded,sans-serif;color:var(--ac)}
+.mq{overflow:hidden;border-block:1px solid var(--bd);padding:14px 0;margin:30px 0;white-space:nowrap}
+.mq div{display:inline-block;animation:mq 25s linear infinite;font:700 20px Unbounded,sans-serif;color:var(--mu)}
+.mq span{margin:0 22px}.mq i{color:var(--ac);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tl{border-left:2px solid var(--bd);padding-left:24px;margin-top:24px}
+.tl div{position:relative;margin-bottom:26px}.tl div::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 6px #ff5a3622}
+.pr{font:700 32px Unbounded,sans-serif;margin:8px 0}.pr small{font:400 14px Manrope;color:var(--mu)}
+.card ul{list-style:none;padding:0;margin:12px 0 0}.card li{padding:4px 0}.card li::before{content:"✓ ";color:var(--ac3);font-weight:800}
+.fe{border:2px solid var(--ac)}
+.av{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;margin-bottom:12px;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+footer{text-align:center;color:var(--mu);padding:30px 20px;border-top:1px solid var(--bd);font-size:14px}
+#cb{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;width:60px;height:60px;border-radius:50%;border:0;background:var(--ac2);color:#fff;font-size:26px;cursor:pointer;box-shadow:0 10px 30px #2a6fff66;animation:pl 2.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 #1fa85588}70%,100%{box-shadow:0 0 0 18px #1fa85500}}
+#cb{display:grid;place-items:center;text-decoration:none;background:#1fa855;box-shadow:0 10px 30px #1fa85566}
+#cw{position:fixed;right:18px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:70;width:min(370px,calc(100vw - 36px));height:min(520px,70vh);background:var(--sf);border:1px solid var(--bd);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px #0004;transform:translateY(30px) scale(.95);opacity:0;pointer-events:none;transition:.35s cubic-bezier(.2,.8,.2,1)}
+#cw.o{transform:none;opacity:1;pointer-events:auto}
+#ch{padding:14px 18px;background:linear-gradient(120deg,var(--ac2),var(--ac3));color:#fff;font-weight:800}
+#cm{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:85%;padding:10px 14px;border-radius:16px;font-size:15px;white-space:pre-wrap;animation:pg .3s}
+.m.b{background:var(--bg);align-self:flex-start}.m.u{background:var(--ac2);color:#fff;align-self:flex-end}
+#cf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--bd)}
+#ci{flex:1;border:1px solid var(--bd);border-radius:99px;padding:10px 16px;background:var(--bg);color:var(--tx);font:inherit}
+#cf button{border:0;border-radius:99px;background:var(--ac);color:#fff;padding:0 18px;font-weight:800;cursor:pointer}
+#sky{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#st{position:absolute;inset:0;width:100%;height:100%}
+.sys{--u:clamp(150px,24vw,280px);position:absolute;width:var(--u);height:var(--u);transform:translate(calc(var(--mx,0)*var(--k)*1px),calc(var(--my,0)*var(--k)*1px + var(--sy,0)*var(--k)*-.05px));transition:transform .5s ease-out}
+.pl{position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 28%,var(--h),var(--m) 48%,var(--d));box-shadow:inset calc(var(--u)*-.07) calc(var(--u)*-.05) calc(var(--u)*.14) #000b,0 0 calc(var(--u)*.3) var(--g)}
+.big{inset:0;overflow:hidden;--h:#d9b3ff;--m:#7a3cff;--d:#1b0a4d;--g:#7a3cff55}
+.big::before{content:"";position:absolute;inset:-10%;background:repeating-linear-gradient(-18deg,transparent 0 9%,#ffffff22 9% 13%,transparent 13% 22%,#2a0a6a44 22% 27%);background-size:200% 100%;animation:bands 28s linear infinite}
+@keyframes bands{to{background-position:200% 0}}
+.rg::after{content:"";position:absolute;left:-42%;right:-42%;top:36%;bottom:36%;border:calc(var(--u)*.035) solid rgba(230,200,255,.38);border-radius:50%;transform:rotate(-18deg);box-shadow:0 0 24px #b04bff44}
+.orb{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border:1px dashed rgba(150,150,200,.25);border-radius:50%;animation:spin var(--t) linear infinite}
+.orb .pl{left:50%;top:0;width:var(--p);height:var(--p);margin:calc(var(--p)/-2) 0 0 calc(var(--p)/-2);animation:spin var(--t) linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){*:not(#sky):not(#sky *){animation:none!important;transition:none!important}.rv,.w span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"><canvas id="st"></canvas>
+<div class="sys rg" style="right:-7%;top:9%;--k:-16"><div class="pl big"></div><div class="orb" style="--s:calc(var(--u)*1.75);--t:38s;--p:calc(var(--u)*.17)"><i class="pl" style="--h:#d4ffc0;--m:#3fd17f;--d:#06361f;--g:#39ff1466"></i></div><div class="orb" style="--s:calc(var(--u)*2.5);--t:70s;--p:calc(var(--u)*.11)"><i class="pl" style="--h:#ffd9a8;--m:#ff7a36;--d:#4a1600;--g:#ff5a3666"></i></div></div>
+<div class="sys" style="left:-5%;bottom:5%;--k:12;--u:clamp(110px,15vw,180px)"><div class="pl big" style="--h:#b9ecff;--m:#2a6fff;--d:#06113a;--g:#2a6fff66"></div><div class="orb" style="--s:calc(var(--u)*1.9);--t:26s;--p:calc(var(--u)*.2)"><i class="pl" style="--h:#fff;--m:#cfd6ee;--d:#4a5270;--g:#ffffff44"></i></div><div class="orb" style="--s:calc(var(--u)*2.8);--t:52s;--p:calc(var(--u)*.12)"><i class="pl" style="--h:#e3c4ff;--m:#a63bff;--d:#2a0a45;--g:#a63bff66"></i></div></div></div>
+<div class="blob" style="width:380px;height:380px;background:var(--ac);top:60px;right:-80px"></div>
+<div class="blob" style="width:320px;height:320px;background:var(--ac2);top:420px;left:-100px;animation-delay:-4s"></div>
+<header><div class="nav">
+<a class="logo" href="#home">Space<b>English</b></a>
+<button class="bg" id="bg" aria-label="Меню">☰</button>
+<nav id="nv"><a href="#home">Главная</a><a href="#about">О нас</a><a href="#courses">Курсы</a><a href="#teachers">Преподаватели</a><a href="#prices">Цены</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<main>
+<section class="page" id="p-home">
+<div class="hero">
+<h1 id="ht"></h1>
+<p class="rv">Живые занятия в небольших группах, преподаватели с международным опытом и результат уже через 3 месяца. Учитесь рядом с Иссык-Кулем — говорите со всем миром.</p>
+<div class="rv" style="--d:.15s"><a class="btn wa" data-wa="Хочу записаться на бесплатный пробный урок">Записаться в WhatsApp</a><a class="btn g" href="#courses">Смотреть курсы</a></div>
+</div>
+<div class="mq"><div><span>Speaking <i>✦</i></span><span>Grammar <i>✦</i></span><span>Kids <i>✦</i></span><span>Teens <i>✦</i></span><span>Vocabulary <i>✦</i></span><span>Speaking <i>✦</i></span><span>Grammar <i>✦</i></span><span>Kids <i>✦</i></span><span>Teens <i>✦</i></span><span>Vocabulary <i>✦</i></span></div></div>
+<div class="stats rv"><div><b data-n="1200">0</b>выпускников</div><div><b data-n="8">0</b>лет опыта</div><div><b data-n="12">0</b>максимум учеников в группе</div><div><b data-n="96">0</b>% рекомендуют нас</div></div>
+<h2 class="rv">Почему выбирают нас</h2>
+<div class="grid">
+<div class="card rv"><span class="ic">🗣️</span><h3>Больше разговора</h3><p>70% урока вы говорите сами — без зубрёжки и страха ошибиться.</p></div>
+<div class="card rv" style="--d:.1s"><span class="ic">🎯</span><h3>Чёткая цель</h3><p>Индивидуальный план: работа, учёба за границей, путешествия или экзамен.</p></div>
+<div class="card rv" style="--d:.2s"><span class="ic">🏔️</span><h3>Атмосфера Каракола</h3><p>Уютный класс, чай, разговорные клубы и прогулки на английском.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-about">
+<span class="tag">О нас</span><h1 style="font-size:clamp(28px,5vw,48px)">Мы учим не язык, а <span class="hl">уверенность</span></h1>
+<p class="mu rv" style="max-width:660px;margin-top:20px">Space English появился в 2018 году, когда несколько преподавателей решили сделать качественное обучение доступным в родном городе. Сегодня мы — школа, где ученики приходят за английским, а уходят с новыми возможностями.</p>
+<div class="tl">
+<div class="rv"><h3>2018 — первый класс</h3><p class="mu">Открылись с одной группой и десятью учениками.</p></div>
+<div class="rv"><h3>2020 — онлайн-формат</h3><p class="mu">Начали учить ребят из сёл Иссык-Кульской области.</p></div>
+<div class="rv"><h3>2023 — подготовка к IELTS</h3><p class="mu">Первые выпускники поступили в вузы за рубежом.</p></div>
+<div class="rv"><h3>Сегодня</h3><p class="mu">Более 1 200 выпускников и живое сообщество клуба.</p></div>
+</div>
+<h2 class="rv" style="margin-top:40px">Наши ценности</h2>
+<div class="grid">
+<div class="card rv"><span class="ic">🤝</span><h3>Уважение</h3><p>К темпу и целям каждого ученика.</p></div>
+<div class="card rv" style="--d:.1s"><span class="ic">📈</span><h3>Результат</h3><p>Регулярные срезы и честная обратная связь.</p></div>
+<div class="card rv" style="--d:.2s"><span class="ic">🌱</span><h3>Рост</h3><p>Преподаватели постоянно учатся сами.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-courses">
+<span class="tag">Программы</span><h2>Выберите свой курс</h2><p class="mu">Уровень определим на бесплатном тестировании.</p>
+<div class="grid">
+<div class="card rv"><span class="ic">🧒</span><h3>Kids (6–12 лет)</h3><p>Игры, песни и проекты. Английский как приключение.</p></div>
+<div class="card rv" style="--d:.08s"><span class="ic">🎒</span><h3>Teens (13–17)</h3><p>Школьная программа, разговорная практика, подготовка к экзаменам.</p></div>
+<div class="card rv" style="--d:.16s"><span class="ic">💬</span><h3>General English</h3><p>От A1 до C1. Грамматика, лексика, аудирование и речь.</p></div>
+</div>
+<p style="margin-top:30px"><a class="btn wa" style="margin-left:8px" data-wa="Хочу записаться на курс">Записаться в WhatsApp</a></p>
+</section>
+
+<section class="page" id="p-teachers">
+<span class="tag">Команда</span><h2>Наши преподаватели</h2><p class="mu">Сертификаты CELTA/TESOL, опыт жизни и работы за рубежом.</p>
+<div class="grid">
+<div class="card rv"><div class="av">👨‍🏫</div><h3>Уларбек</h3><p>Руководитель школы, IELTS 8.5. Специалист по подготовке к экзаменам.</p><p style="margin-top:10px"><a href="tel:+996502383870" style="text-decoration:none;font-weight:800">📞 +996 502 383 870</a></p></div>
+<div class="card rv" style="--d:.1s"><div class="av">👨‍🏫</div><h3>Даниэль К.</h3><p>Носитель языка из Канады. Разговорный клуб и Business English.</p></div>
+<div class="card rv" style="--d:.2s"><div class="av">👩‍💻</div><h3>Нургуль Э.</h3><p>Kids и Teens. Превращает уроки в игру и проекты.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-prices">
+<span class="tag">Стоимость</span><h2>Прозрачные цены</h2><p class="mu">Тарифы ориентировочные, актуальные цены уточняйте по телефону.</p>
+<div class="grid">
+<div class="card rv"><h3>Группа</h3><div class="pr">2 500 сом<small> / мес</small></div><ul><li>8 занятий в месяц</li><li>До 12 человек</li><li>Материалы включены</li></ul><a class="btn wa" style="margin-top:18px" data-wa="Хочу записаться на тариф «Группа» (2 500 сом в месяц)">Выбрать тариф</a></div>
+<div class="card rv fe" style="--d:.1s"><span class="tag" style="background:var(--ac);color:#fff">Популярный</span><h3>Мини-группа</h3><div class="pr">4 000 сом<small> / мес</small></div><ul><li>8 занятий в месяц</li><li>До 5 человек</li><li>Больше внимания каждому</li></ul><a class="btn wa" style="margin-top:18px" data-wa="Хочу записаться на тариф «Мини-группа» (4 000 сом в месяц)">Выбрать тариф</a></div>
+<div class="card rv" style="--d:.2s"><h3>Индивидуально</h3><div class="pr">500 сом<small> / урок</small></div><ul><li>Свой график</li><li>Онлайн или офлайн</li><li>Личный план обучения</li></ul><a class="btn wa" style="margin-top:18px" data-wa="Хочу записаться на тариф «Индивидуально» (500 сом за урок)">Выбрать тариф</a></div>
+</div>
+<p style="margin-top:30px"><a class="btn wa" data-wa="Хочу записаться и узнать про скидки">Записаться в WhatsApp</a></p>
+</section>
+
+<section class="page" id="p-contacts">
+<span class="tag">Контакты</span><h2>Ждём вас в Space English</h2>
+<div class="grid">
+<div class="card rv"><span class="ic">📍</span><h3>Адрес</h3><p>г. Каракол, ул. Торгоева, 36<br>Иссык-Кульская область</p></div>
+<div class="card rv" style="--d:.1s"><span class="ic">📞</span><h3>Телефон / WhatsApp</h3><p><a href="tel:+996502383870" style="text-decoration:none;font-weight:800">+996 502 383 870</a></p></div>
+<div class="card rv" style="--d:.2s"><span class="ic">🕘</span><h3>Часы работы</h3><p>Пн–Сб: 9:00–19:30<br>Вс: выходной</p></div>
+<div class="card rv" style="--d:.3s"><span class="ic">📸</span><h3>Instagram</h3><p><a href="https://instagram.com/es_karakol" target="_blank" rel="noopener" style="text-decoration:none;font-weight:800">@es_karakol</a></p></div>
+</div>
+<p style="margin-top:30px"><a class="btn wa" data-wa="Хочу записаться на бесплатный пробный урок">Записаться в WhatsApp</a> <a class="btn g" href="https://instagram.com/es_karakol" target="_blank" rel="noopener">Instagram</a></p>
+</section>
+</main>
+
+<footer>© 2026 Space English · Каракол, ул. Торгоева, 36 · <a href="https://instagram.com/es_karakol" target="_blank" rel="noopener">@es_karakol</a></footer>
+
+<a id="cb" data-wa="Хочу задать вопрос" aria-label="Написать в WhatsApp">💬</a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pages=["home","about","courses","teachers","prices","contacts"];
+$$(".page").forEach((p,i)=>p.insertAdjacentHTML("beforeend",`<svg class="gf" viewBox="0 0 270 215" aria-hidden="true"><defs><linearGradient id="gg${i}" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="250" y2="0"><stop offset="0" stop-color="#4dff1a"/><stop offset=".55" stop-color="#9dff3a"/><stop offset="1" stop-color="#b04bff"/></linearGradient><path id="sk${i}" d="M100 62C85 38 35 45 40 75C45 100 100 100 102 128C104 155 50 158 32 130M128 150L166 48L206 150M142 112H192M244 148h.1"/></defs><g fill="none" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="125" cy="20" rx="62" ry="11" stroke="#12081f" stroke-width="11"/><ellipse cx="125" cy="20" rx="62" ry="11" stroke="#b04bff" stroke-width="4"/><path d="M142 150V196M204 150V178M68 154V186" stroke="#12081f" stroke-width="15"/><path d="M142 150V196M204 150V178M68 154V186" stroke="#39ff14" stroke-width="8"/><use href="#sk${i}" stroke="#12081f" stroke-width="36"/><use href="#sk${i}" stroke="url(#gg${i})" stroke-width="23"/><use href="#sk${i}" stroke="#eaffc8" stroke-width="5" stroke-dasharray="50 600" opacity=".85" transform="translate(-4 -5)"/></g><g stroke="#12081f" stroke-width="3"><circle cx="142" cy="200" r="7" fill="#39ff14"/><circle cx="204" cy="182" r="6" fill="#39ff14"/><circle cx="68" cy="190" r="6" fill="#39ff14"/><circle cx="30" cy="30" r="8" fill="#9dff3a"/><circle cx="250" cy="40" r="10" fill="#b04bff"/><circle cx="263" cy="80" r="5" fill="#9dff3a"/><circle cx="12" cy="66" r="5" fill="#b04bff"/><circle cx="240" cy="196" r="7" fill="#9dff3a"/></g></svg>`));
+$("#ht").innerHTML="Говорите по-английски <span class='hl'>уверенно</span>".split(" ").map((w,i)=>`<span class="w"><span style="--i:${i}">${w}</span></span>`).join(" ");
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);const n=e.target.querySelectorAll("[data-n]");n.forEach(count)}}),{threshold:.15});
+function count(el){if(el.dataset.d)return;el.dataset.d=1;const t=+el.dataset.n,s=performance.now();(function f(n){const p=Math.min((n-s)/1600,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s)}
+function route(){let h=location.hash.slice(1);if(!pages.includes(h))h="home";
+$$(".page").forEach(p=>p.classList.toggle("active",p.id==="p-"+h));
+$$("nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+h));
+$("#nv").classList.remove("open");window.scrollTo(0,0);
+$$("#p-"+h+" .rv").forEach(e=>{e.classList.remove("in");io.observe(e)})}
+addEventListener("hashchange",route);route();
+$("#bg").onclick=()=>$("#nv").classList.toggle("open");
+document.addEventListener("mousemove",e=>{const c=e.target.closest&&e.target.closest(".card");$$(".card").forEach(k=>{if(k!==c)k.style.transform=""});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(700px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+/* sky */
+const sky=$("#sky"),cv=$("#st"),cx=cv.getContext("2d"),rm=false;
+let W,H,S=[],sh=[],mx=0,my=0;
+function rs(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);S=Array.from({length:Math.min(180,W*H/7000|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.3,p:Math.random()*6.3,s:Math.random()*.02+.005,z:Math.random()*.8+.2}))}
+rs();addEventListener("resize",rs);addEventListener("scroll",()=>sky.style.setProperty("--sy",scrollY),{passive:true});
+addEventListener("pointermove",e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5;sky.style.setProperty("--mx",mx*40);sky.style.setProperty("--my",my*40)});
+function fr(t){cx.clearRect(0,0,W,H);const col=getComputedStyle(document.body).color;cx.fillStyle=col;cx.strokeStyle=col;
+for(const s of S){const tw=.5+.5*Math.sin(t*s.s*.06+s.p);cx.globalAlpha=(.2+.6*tw)*s.z;const x=((s.x+mx*30*s.z)%W+W)%W,y=((s.y-scrollY*.06*s.z+my*20*s.z)%H+H)%H;cx.beginPath();cx.arc(x,y,s.r,0,6.3);cx.fill()}
+if(!rm&&Math.random()<.004&&sh.length<2)sh.push({x:W*(.3+Math.random()*.7),y:Math.random()*H*.4,l:1});
+sh.forEach(m=>{cx.globalAlpha=m.l*.8;cx.lineWidth=1.6;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(m.x+70*m.l,m.y-35*m.l);cx.stroke();m.x-=9;m.y+=4.5;m.l-=.015});sh=sh.filter(m=>m.l>0);
+cx.globalAlpha=1;if(!rm)requestAnimationFrame(fr)}
+requestAnimationFrame(fr);
+$$("[data-wa]").forEach(a=>{a.href="https://wa.me/996502383870?text="+encodeURIComponent("Здравствуйте! "+a.dataset.wa+" в Space English. Меня зовут: ");a.target="_blank";a.rel="noopener"});
+$$("#p-prices .card").forEach(c=>{c.style.cursor="pointer";c.addEventListener("click",e=>{if(!e.target.closest("a"))c.querySelector("a[data-wa]").click()})});
+</script>
+</body>
+</html>
