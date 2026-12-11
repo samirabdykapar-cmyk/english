@@ -37,11 +37,4 @@ module.exports = async (req, res) => {
       }
     );
     const d = await r.json();
-    if (!r.ok) return res.status(502).json({ error: "upstream" });
-    const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
-    const text = parts.map((p) => p.text || "").join("").trim();
-    return res.status(200).json({ text: text || "Не удалось получить ответ, попробуйте ещё раз." });
-  } catch (e) {
-    return res.status(500).json({ error: "server" });
-  }
-};
+       if (!r.ok) return res.status(200).json({ text: "Ошибка Google (" + r.status + "): " + ((d.error && d.error.message) || "неизвестно").slice(0, 300) });
